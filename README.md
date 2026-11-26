@@ -1,16 +1,25 @@
-# React + Vite
+# 💜 ESPACIO VIOLETA | Universidades Seguras - Iquitos, Loreto
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Landing page interactiva construida con **React + Vite** para promover entornos universitarios seguros, igualdad de género, orientación inicial y canales de apoyo/denuncia en **Iquitos, Loreto, Perú**.
 
-Currently, two official plugins are available:
+## Características principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Diseño pastel inclusivo**: paleta equilibrada en morado pastel, beige pastel y azul pastel con tarjetas *glassmorphism* y animaciones suaves (`prefers-reduced-motion` compatible).
+- **Ayuda Cerca de Ti**: directorio verificado de instituciones en Iquitos (UNAP, Defensoría del Pueblo Loreto, CEM / Línea 100, Defensoría Universitaria y Línea 113).
+- **Te Escuchamos**: espacio anónimo sin almacenamiento en servidor que orienta mediante detección de palabras clave.
+- **Historias que Enseñan**: cápsulas educativas con visor interactivo y soporte para cargar videos `.mp4` o enlaces de YouTube (`youtube-nocookie`).
+- **Rompe el Silencio**: juego interactivo de 4 niveles desbloqueables con retroalimentación y medalla digital.
 
-## React Compiler
+## Ejecución local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Compilación y verificación
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run build
+npm run lint
+```

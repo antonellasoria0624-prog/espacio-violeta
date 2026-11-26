@@ -8,11 +8,11 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 10% 15%, rgba(206, 147, 216, 0.45) 0%, transparent 50%),
-    radial-gradient(ellipse at 90% 10%, rgba(248, 187, 208, 0.50) 0%, transparent 45%),
-    radial-gradient(ellipse at 80% 80%, rgba(142, 36, 170, 0.30) 0%, transparent 50%),
-    radial-gradient(ellipse at 15% 90%, rgba(233, 30, 140, 0.22) 0%, transparent 45%),
-    linear-gradient(165deg, #ffffff 0%, #f4e8ff 40%, #ffe0f0 100%);
+    radial-gradient(ellipse at 12% 16%, rgba(237, 228, 255, 0.90) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 12%, rgba(225, 240, 255, 0.90) 0%, transparent 50%),
+    radial-gradient(ellipse at 78% 82%, rgba(247, 239, 226, 0.92) 0%, transparent 54%),
+    radial-gradient(ellipse at 18% 88%, rgba(219, 238, 255, 0.80) 0%, transparent 48%),
+    linear-gradient(155deg, #f7efe2 0%, #ede4ff 48%, #e1f0ff 100%);
 }
 
 .bubble {
@@ -24,23 +24,23 @@
 }
 
 .bubble--purple {
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.7), rgba(142, 36, 170, 0.38) 48%, rgba(74, 20, 140, 0.18) 88%, transparent);
-  border: 1.5px solid rgba(142, 36, 170, 0.30);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.82), rgba(203, 182, 248, 0.45) 50%, rgba(123, 92, 214, 0.16) 88%, transparent);
+  border: 1.5px solid rgba(123, 92, 214, 0.28);
 }
 
-.bubble--violet {
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.75), rgba(186, 104, 200, 0.44) 50%, rgba(106, 27, 154, 0.18) 88%, transparent);
-  border: 1.5px solid rgba(186, 104, 200, 0.38);
+.bubble--beige {
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.88), rgba(245, 226, 198, 0.52) 52%, rgba(214, 186, 148, 0.18) 88%, transparent);
+  border: 1.5px solid rgba(206, 176, 138, 0.34);
 }
 
-.bubble--pink {
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.80), rgba(244, 143, 177, 0.46) 50%, rgba(236, 64, 122, 0.20) 88%, transparent);
-  border: 1.5px solid rgba(236, 64, 122, 0.32);
+.bubble--blue {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), rgba(186, 220, 255, 0.50) 52%, rgba(74, 143, 231, 0.18) 88%, transparent);
+  border: 1.5px solid rgba(74, 143, 231, 0.30);
 }
 
 .bubble--lilac {
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.88), rgba(225, 190, 231, 0.56) 55%, rgba(171, 71, 188, 0.20) 90%, transparent);
-  border: 1.5px solid rgba(206, 147, 216, 0.45);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.90), rgba(226, 212, 252, 0.56) 55%, rgba(166, 139, 232, 0.18) 90%, transparent);
+  border: 1.5px solid rgba(166, 139, 232, 0.36);
 }
 
 .amb-sphere {
@@ -54,7 +54,7 @@
   height: 380px;
   top: -60px;
   left: -80px;
-  background: radial-gradient(circle at 35%, rgba(255, 255, 255, 0.55), rgba(142, 36, 170, 0.26) 55%, transparent);
+  background: radial-gradient(circle at 35%, rgba(255, 255, 255, 0.65), rgba(196, 176, 245, 0.28) 55%, transparent);
 }
 
 .amb-mr {
@@ -62,7 +62,7 @@
   height: 300px;
   top: 40%;
   right: -70px;
-  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.60), rgba(233, 30, 140, 0.22) 55%, transparent);
+  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.65), rgba(173, 212, 255, 0.28) 55%, transparent);
   animation-delay: -4s;
 }
 
@@ -71,7 +71,7 @@
   height: 260px;
   bottom: 5%;
   left: 12%;
-  background: radial-gradient(circle at 35%, rgba(255, 255, 255, 0.65), rgba(186, 104, 200, 0.28) 55%, transparent);
+  background: radial-gradient(circle at 35%, rgba(255, 255, 255, 0.68), rgba(242, 224, 198, 0.34) 55%, transparent);
   animation-delay: -7s;
 }
 
@@ -436,11 +436,11 @@ header.scrolled {
 }
 
 .section-glass {
-  background: rgba(255, 255, 255, 0.52);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(247, 239, 226, 0.44) 50%, rgba(225, 240, 255, 0.42) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(206, 147, 216, 0.25);
-  border-bottom: 1px solid rgba(206, 147, 216, 0.25);
+  border-top: 1px solid rgba(166, 139, 232, 0.22);
+  border-bottom: 1px solid rgba(166, 139, 232, 0.22);
 }
 
 .container {
@@ -821,7 +821,7 @@ header.scrolled {
    STATS BAND
    ================================================================ */
 .stats-band {
-  background: linear-gradient(135deg, var(--purple-deep), var(--violet-mid), var(--pink-hot));
+  background: linear-gradient(135deg, #4b328a, #6c52b5, #4a8fe7);
   padding: 3.5rem 1.5rem;
   position: relative;
   overflow: hidden;

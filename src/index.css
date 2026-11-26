@@ -1,22 +1,29 @@
 :root {
-  --purple-deep: #3d006b;
-  --purple-main: #6a1b9a;
-  --violet-mid: #8e24aa;
-  --lilac-bright: #ba68c8;
-  --lilac-soft: #ce93d8;
-  --lavender-bg: #f8f0ff;
-  --pink-hot: #d81b60;
-  --pink-accent: #e91e8c;
-  --pink-soft: #f8bbd0;
-  --pink-light: #fce4ec;
+  --purple-deep: #24124d;
+  --purple-main: #5c3d99;
+  --violet-mid: #7b5cd6;
+  --lilac-bright: #a68be8;
+  --lilac-soft: #d9ccff;
+  --pastel-purple: #ede4ff;
+  --pastel-beige: #f7efe2;
+  --pastel-beige-warm: #f5ece0;
+  --pastel-blue: #e1f0ff;
+  --pastel-blue-soft: #dbeeff;
+  --blue-accent: #4a8fe7;
+  --blue-deep: #2d62b5;
+  --lavender-bg: #f7efe2;
+  --pink-hot: #4a8fe7;
+  --pink-accent: #7b5cd6;
+  --pink-soft: #dbeeff;
+  --pink-light: #ede4ff;
   --white: #ffffff;
   --glass-bg: rgba(255, 255, 255, 0.80);
-  --glass-strong: rgba(255, 255, 255, 0.95);
-  --glass-border: rgba(186, 104, 200, 0.30);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(123, 92, 214, 0.24);
   --text-dark: #22063a;
-  --text-muted: #5a3e72;
-  --shadow-soft: 0 8px 32px rgba(106, 27, 154, 0.10);
-  --shadow-hover: 0 20px 48px rgba(106, 27, 154, 0.22);
+  --text-muted: #4b4363;
+  --shadow-soft: 0 8px 32px rgba(59, 44, 102, 0.09);
+  --shadow-hover: 0 20px 48px rgba(59, 44, 102, 0.18);
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 28px;
@@ -41,7 +48,7 @@ html {
 
 body {
   color: var(--text-dark);
-  background: var(--lavender-bg);
+  background: var(--pastel-beige);
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;

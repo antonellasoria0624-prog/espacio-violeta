@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -246,10 +246,11 @@ export function App() {
   const [score, setScore] = useState(0)
   const [selectedOpt, setSelectedOpt] = useState(null)
   const [showVictory, setShowVictory] = useState(false)
+  const victoryTimerRef = useRef(null)
 
-  // Burbujas generadas una sola vez
+  // Burbujas generadas una sola vez en paleta pastel (morado, beige, azul y lila)
   const bubbles = useMemo(() => {
-    const variants = ['bubble--purple', 'bubble--violet', 'bubble--lilac', 'bubble--pink']
+    const variants = ['bubble--purple', 'bubble--beige', 'bubble--blue', 'bubble--lilac']
     return Array.from({ length: 24 }, (_, i) => ({
       id: i,
       variant: variants[i % 4],
@@ -262,7 +263,7 @@ export function App() {
   }, [])
 
   const confettiPieces = useMemo(() => {
-    const colors = ['#ba68c8', '#ec407a', '#ce93d8', '#f8bbd0', '#8e24aa', '#ffffff', '#ffd54f']
+    const colors = ['#a68be8', '#4a8fe7', '#ede4ff', '#f7efe2', '#dbeeff', '#7b5cd6', '#ffd54f']
     return Array.from({ length: 42 }, (_, i) => ({
       id: i,
       left: `${(i * 23) % 100}%`,
@@ -326,23 +327,37 @@ export function App() {
 
   const handleLoadVideo = (id) => {
     const url = (videoInputs[id] || '').trim()
-    if (!url) return
+    if (!url || !/^https?:\/\//i.test(url)) return
     if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
       setVideoState((prev) => ({ ...prev, [id]: { mode: 'html', src: url } }))
     } else {
-      let embed = url
-      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/)
-      if (yt) embed = `https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0`
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/)
+      const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0` : url
       setVideoState((prev) => ({ ...prev, [id]: { mode: 'embed', src: embed } }))
     }
   }
+
+  const handleResetVideo = (id) => {
+    setVideoState((prev) => {
+      const next = { ...prev }
+      delete next[id]
+      return next
+    })
+  }
+
+  useEffect(() => {
+    return () => {
+      if (victoryTimerRef.current) clearTimeout(victoryTimerRef.current)
+    }
+  }, [])
 
   const handleSelectOption = (idx, opt) => {
     if (selectedOpt !== null) return
     setSelectedOpt(idx)
     if (opt.ok) setScore((s) => s + 25)
     if (curLvl === 3) {
-      setTimeout(() => {
+      if (victoryTimerRef.current) clearTimeout(victoryTimerRef.current)
+      victoryTimerRef.current = setTimeout(() => {
         setShowVictory(true)
       }, 1300)
     }
@@ -356,6 +371,7 @@ export function App() {
   }
 
   const handleRestartGame = () => {
+    if (victoryTimerRef.current) clearTimeout(victoryTimerRef.current)
     setCurLvl(0)
     setUnlockedLvl(0)
     setScore(0)
@@ -788,8 +804,8 @@ export function App() {
           <div
             className="glass-card reveal"
             style={{
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.90), rgba(248,187,208,0.26))',
-              borderColor: 'rgba(233,30,140,0.28)',
+              background: 'linear-gradient(135deg, rgba(255,255,255,0.92), rgba(225,240,255,0.45), rgba(247,239,226,0.45))',
+              borderColor: 'rgba(123,92,214,0.28)',
               textAlign: 'center',
               padding: '3rem 2rem',
             }}
@@ -972,6 +988,11 @@ export function App() {
                         aria-label={`URL video ${vid.id}`}
                       />
                       <button type="button" onClick={() => handleLoadVideo(vid.id)}>Cargar</button>
+                      {vs && (
+                        <button type="button" onClick={() => handleResetVideo(vid.id)} title="Restablecer cápsula">
+                          ↺
+                        </button>
+                      )}
                     </div>
                     <h3>{vid.title}</h3>
                     <p style={{ color: 'var(--text-muted)', fontSize: '0.90rem' }}>
@@ -1048,7 +1069,11 @@ export function App() {
                 <div className="game-opts">
                   {currentLevelData.opts.map((opt, idx) => {
                     const isPicked = selectedOpt === idx
-                    const cls = selectedOpt !== null ? (isPicked ? (opt.ok ? 'correct' : 'wrong') : '') : ''
+                    let cls = ''
+                    if (selectedOpt !== null) {
+                      if (opt.ok) cls = 'correct'
+                      else if (isPicked) cls = 'wrong'
+                    }
                     return (
                       <button
                         key={opt.t}
