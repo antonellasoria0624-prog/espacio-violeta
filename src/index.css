@@ -1,0 +1,48 @@
+:root {
+  --purple-deep: #3d006b;
+  --purple-main: #6a1b9a;
+  --violet-mid: #8e24aa;
+  --lilac-bright: #ba68c8;
+  --lilac-soft: #ce93d8;
+  --lavender-bg: #f8f0ff;
+  --pink-hot: #d81b60;
+  --pink-accent: #e91e8c;
+  --pink-soft: #f8bbd0;
+  --pink-light: #fce4ec;
+  --white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.80);
+  --glass-strong: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(186, 104, 200, 0.30);
+  --text-dark: #22063a;
+  --text-muted: #5a3e72;
+  --shadow-soft: 0 8px 32px rgba(106, 27, 154, 0.10);
+  --shadow-hover: 0 20px 48px rgba(106, 27, 154, 0.22);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: all 0.38s var(--ease);
+  --font: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text-dark);
+  background: var(--lavender-bg);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
