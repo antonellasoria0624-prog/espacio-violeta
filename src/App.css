@@ -1392,6 +1392,158 @@ header.scrolled {
   animation: slideUp 0.6s var(--ease);
 }
 
+/* ================================================================
+   SOPA DE LETRAS VIOLETA
+   ================================================================ */
+.sopa-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.sopa-diff-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sopa-diff-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(123, 92, 214, 0.30);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--purple-deep);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sopa-diff-btn:hover {
+  border-color: var(--purple-main);
+  transform: translateY(-2px);
+}
+
+.sopa-diff-btn.active {
+  background: linear-gradient(135deg, var(--purple-main), var(--blue-accent));
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: 0 5px 14px rgba(92, 61, 153, 0.28);
+}
+
+.sopa-hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: var(--purple-deep);
+}
+
+.sopa-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.sopa-grid {
+  display: grid;
+  gap: 0.32rem;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  user-select: none;
+  touch-action: none;
+}
+
+.sopa-cell {
+  aspect-ratio: 1;
+  border: 1px solid rgba(123, 92, 214, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--purple-deep);
+  font-weight: 700;
+  font-size: clamp(0.75rem, 1.5vw, 0.98rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.sopa-cell:hover {
+  background: var(--pastel-purple);
+}
+
+.sopa-cell.active {
+  background: var(--blue-accent);
+  color: var(--white);
+  border-color: var(--blue-deep);
+  transform: scale(1.06);
+}
+
+.sopa-cell.found {
+  background: linear-gradient(135deg, var(--purple-main), var(--violet-mid));
+  color: var(--white);
+  border-color: transparent;
+}
+
+.sopa-words-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.sopa-words-panel h4 {
+  color: var(--purple-deep);
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.sopa-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.sopa-word-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sopa-word-pill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--pastel-purple);
+  color: var(--purple-deep);
+  border: 1px solid rgba(123, 92, 214, 0.25);
+  transition: var(--transition);
+}
+
+.sopa-word-pill.done {
+  background: var(--pastel-blue);
+  color: var(--blue-deep);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+@media (max-width: 820px) {
+  .sopa-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 .medal-float {
   display: inline-block;
   animation: medalPop 2.4s ease-in-out infinite alternate;

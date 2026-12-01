@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import SopaDeLetrasVioleta from './components/SopaDeLetrasVioleta'
 
 const NAV_ITEMS = [
   { id: 'inicio', label: 'Inicio' },
@@ -98,97 +99,6 @@ const VIDEO_CAPSULES = [
   },
 ]
 
-const GAME_LEVELS = [
-  {
-    pill: 'Nivel 1: Estereotipos',
-    sub: 'Nivel 1 de 4 • Reconocer los estereotipos de género',
-    q: 'En un grupo de ingeniería en Iquitos, un compañero dice que las mujeres deberían encargarse solo de redactar el informe porque "tienen mejor letra" y los varones del trabajo técnico. ¿Qué representa esta situación?',
-    opts: [
-      {
-        t: 'Una distribución natural basada en habilidades biológicas.',
-        ok: false,
-        fb: 'Incorrecto. Asignar tareas técnicas o administrativas según el género es un estereotipo cultural, no una capacidad biológica.',
-      },
-      {
-        t: 'Un estereotipo de género que limita el desarrollo equitativo de todos los integrantes.',
-        ok: true,
-        fb: '¡Exacto! Reconocer estos estereotipos permite repartir responsabilidades académicas según los intereses y aprendizajes de cada estudiante.',
-      },
-      {
-        t: 'Una forma práctica de terminar más rápido el proyecto sin discutir.',
-        ok: false,
-        fb: 'Incorrecto. Evitar el diálogo aceptando prejuicios refuerza la desigualdad dentro de la formación universitaria.',
-      },
-    ],
-  },
-  {
-    pill: 'Nivel 2: Discriminación',
-    sub: 'Nivel 2 de 4 • Identificar situaciones de discriminación',
-    q: 'Durante una exposición, algunos estudiantes se burlan del acento amazónico y de la forma de vestir de una compañera recién llegada de una comunidad de Loreto. ¿Cómo debe entenderse este hecho?',
-    opts: [
-      {
-        t: 'Como una broma universitaria inofensiva a la que debe acostumbrarse.',
-        ok: false,
-        fb: 'Incorrecto. Normalizar las burlas por origen o identidad es una forma de violencia simbólica y discriminación.',
-      },
-      {
-        t: 'Como un acto de discriminación que vulnera su dignidad y el derecho a un aula inclusiva.',
-        ok: true,
-        fb: '¡Muy bien! Identificar la discriminación es el primer paso para frenarla y exigir respeto hacia la diversidad cultural de Loreto.',
-      },
-      {
-        t: 'Como un problema privado en el que nadie más debe intervenir.',
-        ok: false,
-        fb: 'Incorrecto. La convivencia respetuosa es responsabilidad de toda la comunidad universitaria.',
-      },
-    ],
-  },
-  {
-    pill: 'Nivel 3: Ante el Acoso',
-    sub: 'Nivel 3 de 4 • Aprender cómo actuar ante situaciones de acoso',
-    q: 'Un estudiante recibe mensajes insistentes y comentarios incómodos de connotación sexual de alguien de su facultad, a pesar de haber pedido que se detenga. ¿Cuál es la acción más segura y efectiva?',
-    opts: [
-      {
-        t: 'Guardar evidencias (capturas), no culparse y acudir a Bienestar Universitario, Defensoría o Línea 100.',
-        ok: true,
-        fb: '¡Correcto! Conservar pruebas y buscar respaldo en canales institucionales especializados protege a la persona afectada y activa protocolos formales.',
-      },
-      {
-        t: 'Borrar todos los mensajes y abandonar sus cursos para evitar problemas.',
-        ok: false,
-        fb: 'Incorrecto. La persona afectada nunca debe renunciar a su derecho a estudiar; existen canales confidenciales para apoyarla.',
-      },
-      {
-        t: 'Guardar silencio absoluto esperando que la situación cambie sola con el tiempo.',
-        ok: false,
-        fb: 'Incorrecto. Romper el silencio con apoyo institucional es fundamental para detener el hostigamiento.',
-      },
-    ],
-  },
-  {
-    pill: 'Nivel 4: Espacios Seguros',
-    sub: 'Nivel 4 de 4 • Promover espacios universitarios seguros',
-    q: '¿Qué iniciativa estudiantil contribuye de manera más sostenible a construir espacios universitarios seguros en Iquitos?',
-    opts: [
-      {
-        t: 'Dejar que solo las autoridades se preocupen por la convivencia sin participación estudiantil.',
-        ok: false,
-        fb: 'Incorrecto. Las normas funcionan mejor cuando los propios estudiantes las conocen, las practican y las promueven.',
-      },
-      {
-        t: 'Promover el respeto mutuo, difundir los canales de ayuda verificados y apoyar solidariamente a quien lo necesite.',
-        ok: true,
-        fb: '¡Excelente! La empatía activa, la información verificada y el respeto cotidiano transforman las universidades en espacios seguros.',
-      },
-      {
-        t: 'Restringir la participación de nuevos estudiantes en actividades culturales y académicas.',
-        ok: false,
-        fb: 'Incorrecto. Un espacio seguro se caracteriza por la inclusión, la participación y la igualdad de oportunidades.',
-      },
-    ],
-  },
-]
-
 function analyzeMessage(raw) {
   const text = raw.toLowerCase()
   if (!raw.trim()) {
@@ -240,14 +150,6 @@ export function App() {
   const [videoInputs, setVideoInputs] = useState({ 1: '', 2: '', 3: '' })
   const [videoState, setVideoState] = useState({})
 
-  // Juego state
-  const [curLvl, setCurLvl] = useState(0)
-  const [unlockedLvl, setUnlockedLvl] = useState(0)
-  const [score, setScore] = useState(0)
-  const [selectedOpt, setSelectedOpt] = useState(null)
-  const [showVictory, setShowVictory] = useState(false)
-  const victoryTimerRef = useRef(null)
-
   // Burbujas generadas una sola vez en paleta pastel (morado, beige, azul y lila)
   const bubbles = useMemo(() => {
     const variants = ['bubble--purple', 'bubble--beige', 'bubble--blue', 'bubble--lilac']
@@ -259,17 +161,6 @@ export function App() {
       dur: (14 + ((i * 7) % 15)).toFixed(1),
       del: (-1 * ((i * 5) % 24)).toFixed(1),
       dx: (((i * 13) % 70) - 35) + 'px',
-    }))
-  }, [])
-
-  const confettiPieces = useMemo(() => {
-    const colors = ['#a68be8', '#4a8fe7', '#ede4ff', '#f7efe2', '#dbeeff', '#7b5cd6', '#ffd54f']
-    return Array.from({ length: 42 }, (_, i) => ({
-      id: i,
-      left: `${(i * 23) % 100}%`,
-      color: colors[i % colors.length],
-      delay: `${((i * 0.11) % 1.5).toFixed(2)}s`,
-      rot: `${(i * 47) % 360}deg`,
     }))
   }, [])
 
@@ -344,42 +235,6 @@ export function App() {
       return next
     })
   }
-
-  useEffect(() => {
-    return () => {
-      if (victoryTimerRef.current) clearTimeout(victoryTimerRef.current)
-    }
-  }, [])
-
-  const handleSelectOption = (idx, opt) => {
-    if (selectedOpt !== null) return
-    setSelectedOpt(idx)
-    if (opt.ok) setScore((s) => s + 25)
-    if (curLvl === 3) {
-      if (victoryTimerRef.current) clearTimeout(victoryTimerRef.current)
-      victoryTimerRef.current = setTimeout(() => {
-        setShowVictory(true)
-      }, 1300)
-    }
-  }
-
-  const handleNextLevel = () => {
-    const next = curLvl + 1
-    setCurLvl(next)
-    setUnlockedLvl((u) => Math.max(u, next))
-    setSelectedOpt(null)
-  }
-
-  const handleRestartGame = () => {
-    if (victoryTimerRef.current) clearTimeout(victoryTimerRef.current)
-    setCurLvl(0)
-    setUnlockedLvl(0)
-    setScore(0)
-    setSelectedOpt(null)
-    setShowVictory(false)
-  }
-
-  const currentLevelData = GAME_LEVELS[curLvl]
 
   return (
     <>
@@ -1012,128 +867,15 @@ export function App() {
         </div>
       </section>
 
-      {/* JUEGO ROMPE EL SILENCIO */}
+      {/* SOPA DE LETRAS VIOLETA */}
       <section id="juego" className="section-block section-glass">
         <div className="container">
           <div className="section-header reveal">
-            <span className="pill-badge">🎮 Función 4 · Reto de 4 Niveles</span>
-            <h2>Rompe el <span className="grad">Silencio</span></h2>
-            <p>Supera los 4 niveles educativos desbloqueables, suma puntos con cada decisión acertada y obtén tu medalla digital.</p>
+            <span className="pill-badge">🔤 Función 4 · Actividad Interactiva</span>
+            <h2>Sopa de Letras <span className="grad">Violeta</span></h2>
+            <p>Encuentra las palabras clave sobre igualdad de género, respeto, equidad, libertad, empatía, derechos e inclusión. Elige tu nivel y suma puntos.</p>
           </div>
-          <div className="glass-card game-shell reveal">
-            {showVictory && (
-              <div className="confetti-layer" aria-hidden="true">
-                {confettiPieces.map((p) => (
-                  <div
-                    key={p.id}
-                    className="confetti-piece"
-                    style={{
-                      left: p.left,
-                      backgroundColor: p.color,
-                      animationDelay: p.delay,
-                      transform: `rotate(${p.rot})`,
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-
-            <div className="level-bar">
-              {GAME_LEVELS.map((lv, i) => (
-                <div
-                  key={lv.pill}
-                  className={`lvl-pill ${i === curLvl && !showVictory ? 'active' : ''} ${i <= unlockedLvl ? 'unlocked' : ''}`}
-                >
-                  {i > unlockedLvl ? `🔒 ${lv.pill}` : lv.pill}
-                </div>
-              ))}
-            </div>
-
-            <div className="game-hud">
-              <span>{currentLevelData.sub}</span>
-              <span>
-                Puntaje: <strong style={{ color: 'var(--pink-accent)' }}>{score}</strong> pts
-              </span>
-            </div>
-
-            <div className="prog-track">
-              <div
-                className="prog-fill"
-                style={{ width: showVictory ? '100%' : `${((curLvl + (selectedOpt !== null ? 1 : 0)) / 4) * 100}%` }}
-              />
-            </div>
-
-            {!showVictory ? (
-              <div>
-                <h3 className="game-q">{currentLevelData.q}</h3>
-                <div className="game-opts">
-                  {currentLevelData.opts.map((opt, idx) => {
-                    const isPicked = selectedOpt === idx
-                    let cls = ''
-                    if (selectedOpt !== null) {
-                      if (opt.ok) cls = 'correct'
-                      else if (isPicked) cls = 'wrong'
-                    }
-                    return (
-                      <button
-                        key={opt.t}
-                        type="button"
-                        disabled={selectedOpt !== null}
-                        className={`game-btn ${cls}`}
-                        onClick={() => handleSelectOption(idx, opt)}
-                      >
-                        {opt.t}
-                      </button>
-                    )
-                  })}
-                </div>
-                {selectedOpt !== null && (
-                  <div className="game-feedback">{currentLevelData.opts[selectedOpt].fb}</div>
-                )}
-                {selectedOpt !== null && curLvl < 3 && (
-                  <div className="game-next">
-                    <button type="button" className="btn btn-primary" onClick={handleNextLevel}>
-                      Continuar al siguiente nivel →
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="victory">
-                <div className="medal-float" aria-hidden="true">
-                  <svg width="118" height="118" viewBox="0 0 120 120">
-                    <defs>
-                      <linearGradient id="mg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#ffd54f" />
-                        <stop offset="50%" stopColor="#ffb300" />
-                        <stop offset="100%" stopColor="#ff6f00" />
-                      </linearGradient>
-                      <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#6a1b9a" />
-                        <stop offset="100%" stopColor="#ec407a" />
-                      </linearGradient>
-                    </defs>
-                    <polygon points="38,8 56,8 64,46 46,46" fill="url(#rg)" />
-                    <polygon points="82,8 64,8 56,46 74,46" fill="url(#rg)" />
-                    <circle cx="60" cy="72" r="36" fill="url(#mg)" stroke="#fff8e1" strokeWidth="4" />
-                    <circle cx="60" cy="72" r="27" fill="none" stroke="#fff3e0" strokeWidth="2" strokeDasharray="4 3" />
-                    <polygon points="60,52 65,64 78,65 68,74 71,87 60,80 49,87 52,74 42,65 55,64" fill="#fff" />
-                  </svg>
-                </div>
-                <span className="pill-badge">🏅 Medalla Digital Desbloqueada</span>
-                <h3 style={{ fontSize: '1.75rem', color: 'var(--purple-deep)', margin: '0.6rem 0' }}>
-                  ¡Felicitaciones, Embajador/a de Espacios Seguros!
-                </h3>
-                <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto 1.3rem' }}>
-                  Has completado los 4 niveles de <strong>Rompe el Silencio</strong> con un puntaje final de{' '}
-                  <strong style={{ color: 'var(--purple-main)' }}>{score}</strong> puntos. Tu compromiso fortalece el respeto y la igualdad en las universidades de Iquitos.
-                </p>
-                <button type="button" className="btn btn-primary" onClick={handleRestartGame}>
-                  🔄 Volver a jugar los 4 niveles
-                </button>
-              </div>
-            )}
-          </div>
+          <SopaDeLetrasVioleta />
         </div>
       </section>
 
@@ -1204,7 +946,7 @@ export function App() {
               <a href="#ayuda">🏥 Ayuda Cerca de Ti</a>
               <a href="#escuchamos">💬 Te Escuchamos</a>
               <a href="#historias">🎥 Historias que Enseñan</a>
-              <a href="#juego">🎮 Rompe el Silencio</a>
+              <a href="#juego">🔤 Sopa de Letras Violeta</a>
             </div>
             <div className="footer-col">
               <h4>Compromisos</h4>
