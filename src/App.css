@@ -1135,6 +1135,11 @@ header.scrolled {
   flex-direction: column;
 }
 
+.video-featured {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
 .video-stage {
   position: relative;
   width: 100%;

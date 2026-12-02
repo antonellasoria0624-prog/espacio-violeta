@@ -72,33 +72,6 @@ const DIRECTORY_CARDS = [
   },
 ]
 
-const VIDEO_CAPSULES = [
-  {
-    id: 1,
-    title: '1. Estereotipos de Género en Carreras Universitarias',
-    desc: 'Analiza cómo las ideas preconcebidas sobre qué carreras son "para hombres" o "para mujeres" limitan el talento estudiantil en la universidad.',
-    reflection: 'El talento académico no tiene género; todas y todos merecemos desarrollar nuestra vocación sin prejuicios.',
-    question: '¿Alguna vez escuchaste en tu facultad que una especialidad no es adecuada para alguien por su género?',
-    previewText: '"El talento académico no tiene género. Cada estudiante merece desarrollar su vocación sin barreras ni estereotipos."',
-  },
-  {
-    id: 2,
-    title: '2. Reconociendo el Acoso y la Discriminación en el Campus',
-    desc: 'Explica la diferencia entre una interacción respetuosa y conductas de hostigamiento verbal, digital o académico que vulneran la dignidad.',
-    reflection: 'Minimizar una falta de respeto como "simple broma" perpetúa el silencio y daña la convivencia universitaria.',
-    question: 'Si un compañero/a te cuenta que sufre hostigamiento, ¿qué canal de ayuda le recomendarías primero?',
-    previewText: '"Una broma que incomoda no es una broma. Aprende a identificar el hostigamiento y rompe el silencio."',
-  },
-  {
-    id: 3,
-    title: '3. Cultura del Respeto y Espacios Seguros en Loreto',
-    desc: 'Presenta buenas prácticas de empatía, escucha activa y corresponsabilidad estudiantil para construir comunidades universitarias seguras.',
-    reflection: 'La seguridad universitaria se construye cada día con acciones concretas de respeto, solidaridad y diálogo.',
-    question: '¿Qué acuerdo de convivencia propondrías en tu grupo de estudio para que todos se sientan respetados?',
-    previewText: '"Los espacios seguros se construyen día a día, con empatía, respeto y solidaridad en cada aula de Loreto."',
-  },
-]
-
 function analyzeMessage(raw) {
   const text = raw.toLowerCase()
   if (!raw.trim()) {
@@ -145,10 +118,6 @@ export function App() {
   // Te Escuchamos state
   const [message, setMessage] = useState('')
   const [reply, setReply] = useState(null)
-
-  // Historias state
-  const [videoInputs, setVideoInputs] = useState({ 1: '', 2: '', 3: '' })
-  const [videoState, setVideoState] = useState({})
 
   // Burbujas generadas una sola vez en paleta pastel (morado, beige, azul y lila)
   const bubbles = useMemo(() => {
@@ -210,30 +179,6 @@ export function App() {
   const handleClearMessage = () => {
     setMessage('')
     setReply(null)
-  }
-
-  const handleActivatePreview = (id) => {
-    setVideoState((prev) => ({ ...prev, [id]: { mode: 'preview' } }))
-  }
-
-  const handleLoadVideo = (id) => {
-    const url = (videoInputs[id] || '').trim()
-    if (!url || !/^https?:\/\//i.test(url)) return
-    if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
-      setVideoState((prev) => ({ ...prev, [id]: { mode: 'html', src: url } }))
-    } else {
-      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/)
-      const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0` : url
-      setVideoState((prev) => ({ ...prev, [id]: { mode: 'embed', src: embed } }))
-    }
-  }
-
-  const handleResetVideo = (id) => {
-    setVideoState((prev) => {
-      const next = { ...prev }
-      delete next[id]
-      return next
-    })
   }
 
   return (
@@ -794,76 +739,26 @@ export function App() {
       <section id="historias" className="section-block">
         <div className="container">
           <div className="section-header reveal">
-            <span className="pill-badge">🎥 Función 3 · Aprendizaje Audiovisual</span>
-            <h2>Historias que <span className="grad">Enseñan</span></h2>
-            <p>Cápsulas educativas sobre igualdad, prevención del acoso y respeto universitario. Puedes cargar un enlace de video educativo válido o activar la presentación reflexiva interactiva.</p>
+            <span className="pill-badge">🎥 Función 3 · Video Educativo Principal</span>
+            <h2>Construyendo universidades seguras e igualitarias en <span className="grad">Loreto</span></h2>
+            <p>Igualdad de género y creación de espacios seguros para estudiantes universitarios en la región Loreto.</p>
           </div>
-          <div className="grid-3">
-            {VIDEO_CAPSULES.map((vid, idx) => {
-              const vs = videoState[vid.id]
-              return (
-                <article key={vid.id} className="glass-card video-card reveal" style={{ transitionDelay: `${idx * 0.12}s` }}>
-                  <div className="video-stage">
-                    {vs?.mode === 'html' && <video src={vs.src} controls playsInline autoPlay />}
-                    {vs?.mode === 'embed' && <iframe src={vs.src} title={vid.title} allowFullScreen />}
-                    {(!vs || vs.mode === 'preview') && (
-                      <div className="video-ph">
-                        {vs?.mode === 'preview' ? (
-                          <div style={{ textAlign: 'center' }}>
-                            <div style={{ fontSize: '2.5rem', marginBottom: '0.4rem' }}>🎓</div>
-                            <p style={{ fontSize: '0.86rem', fontWeight: 700, marginBottom: '0.4rem' }}>Reflexión animada activa</p>
-                            <p style={{ fontSize: '0.78rem', opacity: 0.9, lineHeight: 1.5 }}>{vid.previewText}</p>
-                          </div>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              className="video-play"
-                              onClick={() => handleActivatePreview(vid.id)}
-                              aria-label={`Reproducir cápsula ${vid.id}`}
-                            >
-                              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                                <polygon points="6 4 20 12 6 20 6 4" />
-                              </svg>
-                            </button>
-                            <p style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '0.4rem' }}>Cápsula Educativa {vid.id}</p>
-                            <p style={{ fontSize: '0.74rem', opacity: 0.85 }}>Pulsa ▶ para ver la reflexión animada o pega una URL</p>
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                  <div className="video-body">
-                    <div className="video-url-row">
-                      <input
-                        type="url"
-                        value={videoInputs[vid.id]}
-                        onChange={(e) => setVideoInputs((prev) => ({ ...prev, [vid.id]: e.target.value }))}
-                        placeholder="URL .mp4 o YouTube..."
-                        aria-label={`URL video ${vid.id}`}
-                      />
-                      <button type="button" onClick={() => handleLoadVideo(vid.id)}>Cargar</button>
-                      {vs && (
-                        <button type="button" onClick={() => handleResetVideo(vid.id)} title="Restablecer cápsula">
-                          ↺
-                        </button>
-                      )}
-                    </div>
-                    <h3>{vid.title}</h3>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.90rem' }}>
-                      <strong>Explicación:</strong> {vid.desc}
-                    </p>
-                    <div className="reflex-pill">
-                      <strong>Reflexión:</strong> {vid.reflection}
-                    </div>
-                    <div className="question-box">
-                      🤔 <strong>{vid.question}</strong>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
+          <article className="glass-card video-card video-featured reveal">
+            <div className="video-stage">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/E88esr2Fmww?rel=0"
+                title="Construyendo universidades seguras e igualitarias en Loreto"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            <div className="video-body">
+              <h3>Construyendo universidades seguras e igualitarias en Loreto</h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                Este video aborda la igualdad entre hombres y mujeres, el respeto mutuo, la no discriminación y la prevención del acoso y la violencia en el ámbito universitario. Para los estudiantes de Loreto, comprender estos principios es fundamental para construir campus donde todas y todos puedan sentirse protegidos, respetados e incluidos en su formación académica y personal.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
