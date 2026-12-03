@@ -413,9 +413,9 @@ export function App() {
             <span className="lbl">Anónimo y Gratuito</span>
           </div>
           <div className="stat-box reveal">
-            <span className="num">4</span>
+            <span className="num">1</span>
             <div className="stat-divider" />
-            <span className="lbl">Niveles de Juego Educativo</span>
+            <span className="lbl">Juego Educativo</span>
           </div>
         </div>
       </section>
@@ -745,7 +745,7 @@ export function App() {
             <h2>Contacto y <span className="grad">Orientación</span></h2>
             <p>¿Deseas compartir sugerencias educativas o sumar tu facultad a campañas de sensibilización en Iquitos? Escríbenos con total confianza.</p>
           </div>
-          <div className="grid-3">
+          <div className="grid-2">
             <div className="glass-card contact-card reveal">
               <div className="icon-box icon-box-purple icon-big">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -758,18 +758,6 @@ export function App() {
               </p>
             </div>
             <div className="glass-card contact-card reveal" style={{ transitionDelay: '0.12s' }}>
-              <div className="icon-box icon-box-pink icon-big">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </div>
-              <h3 style={{ color: 'var(--purple-deep)', fontSize: '1.1rem', marginBottom: '0.5rem' }}>✉️ Canal Informativo</h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                Para actividades académicas y talleres de prevención: <strong>orientacion@espaciovioleta-iquitos.pe</strong>
-              </p>
-            </div>
-            <div className="glass-card contact-card reveal" style={{ transitionDelay: '0.24s' }}>
               <div className="icon-box icon-box-pink icon-big" style={{ borderColor: 'rgba(198,40,40,0.25)' }}>
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c62828" strokeWidth="2.2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 11.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.1 1.1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
