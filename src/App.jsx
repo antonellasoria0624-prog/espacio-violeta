@@ -207,11 +207,11 @@ export function App() {
       {/* BOTONES FLOTANTES DE EMERGENCIA */}
       <div className="emergency-fab" aria-label="Líneas de emergencia">
         <a href="tel:100" className="fab-btn fab-100">
-          <div className="fab-label"><span /></div>
+          <span className="fab-label"><span /></span>
           📞 Línea 100
         </a>
         <a href="tel:105" className="fab-btn fab-105">
-          <div className="fab-label"><span style={{ background: '#1565c0' }} /></div>
+          <span className="fab-label"><span style={{ background: '#1565c0' }} /></span>
           🚔 PNP 105
         </a>
       </div>
@@ -220,13 +220,13 @@ export function App() {
       <header id="mainHeader" className={scrolled ? 'scrolled' : ''}>
         <div className="nav-wrap">
           <a href="#inicio" className="brand">
-            <div className="brand-logo">
+            <span className="brand-logo">
               <img src="/logo_espacio_violeta.png" alt="Logo Espacio Violeta" />
-            </div>
-            <div className="brand-text">
+            </span>
+            <span className="brand-text">
               💜 ESPACIO VIOLETA
               <span>Iquitos · Loreto · Perú</span>
-            </div>
+            </span>
           </a>
 
           <button
@@ -236,11 +236,11 @@ export function App() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
           >
-            <div className="hamburger-wrap">
+            <span className="hamburger-wrap">
               <span className="hamburger-line" />
               <span className="hamburger-line" />
               <span className="hamburger-line" />
-            </div>
+            </span>
           </button>
 
           <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>

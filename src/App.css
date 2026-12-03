@@ -1563,6 +1563,23 @@ header.scrolled {
   }
 }
 
+@media (max-width: 560px) {
+  .section-block {
+    padding: 4rem 0.9rem;
+  }
+  .glass-card {
+    padding: 1.25rem;
+  }
+  .sopa-grid {
+    gap: 0.18rem;
+    padding: 0.4rem;
+  }
+  .sopa-cell {
+    border-radius: 5px;
+    font-size: 0.72rem;
+  }
+}
+
 .medal-float {
   display: inline-block;
   animation: medalPop 2.4s ease-in-out infinite alternate;

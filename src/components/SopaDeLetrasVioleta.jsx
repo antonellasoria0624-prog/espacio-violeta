@@ -32,12 +32,12 @@ const DIFFICULTIES = {
 
 const ALPHABET = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'
 
-function generateWordSearch(config) {
+function tryBuildGrid(config) {
   const { size, words, allowDiagonal, allowReverse } = config
   const grid = Array.from({ length: size }, () => Array(size).fill(''))
   const directions = [
-    [0, 1],  // horizontal
-    [1, 0],  // vertical
+    [0, 1], // horizontal
+    [1, 0], // vertical
   ]
   if (allowDiagonal) {
     directions.push([1, 1], [1, -1])
@@ -49,11 +49,13 @@ function generateWordSearch(config) {
     }
   }
 
-  const placedWords = []
+  // Colocar primero las palabras más largas para garantizar que todas quepan
+  const ordered = [...words].sort((a, b) => b.length - a.length)
+  const placedSet = new Set()
 
-  for (const word of words) {
+  for (const word of ordered) {
     let placed = false
-    for (let attempt = 0; attempt < 250 && !placed; attempt++) {
+    for (let attempt = 0; attempt < 300 && !placed; attempt++) {
       const [dr, dc] = directions[Math.floor(Math.random() * directions.length)]
       const r0 = Math.floor(Math.random() * size)
       const c0 = Math.floor(Math.random() * size)
@@ -76,14 +78,27 @@ function generateWordSearch(config) {
         for (let i = 0; i < word.length; i++) {
           grid[r0 + dr * i][c0 + dc * i] = word[i]
         }
-        placedWords.push(word)
+        placedSet.add(word)
         placed = true
       }
     }
   }
 
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
+  return { grid, placedWords: words.filter((w) => placedSet.has(w)) }
+}
+
+function generateWordSearch(config) {
+  let best = tryBuildGrid(config)
+  for (let retry = 0; retry < 25 && best.placedWords.length < config.words.length; retry++) {
+    const candidate = tryBuildGrid(config)
+    if (candidate.placedWords.length > best.placedWords.length) {
+      best = candidate
+    }
+  }
+
+  const { grid, placedWords } = best
+  for (let r = 0; r < config.size; r++) {
+    for (let c = 0; c < config.size; c++) {
       if (grid[r][c] === '') {
         grid[r][c] = ALPHABET[Math.floor(Math.random() * ALPHABET.length)]
       }
@@ -124,37 +139,50 @@ export default function SopaDeLetrasVioleta() {
   const [isDragging, setIsDragging] = useState(false)
   const [startCell, setStartCell] = useState(null)
   const [endCell, setEndCell] = useState(null)
+  const [tapAnchor, setTapAnchor] = useState(null)
 
   const config = DIFFICULTIES[difficultyKey]
 
-  const resetBoard = useCallback((nextKey = difficultyKey) => {
-    const nextCfg = DIFFICULTIES[nextKey]
-    setDifficultyKey(nextKey)
-    setPuzzle(generateWordSearch(nextCfg))
-    setFoundWords([])
-    setFoundCells(new Set())
-    setScore(0)
-    setIsDragging(false)
-    setStartCell(null)
-    setEndCell(null)
-  }, [difficultyKey])
+  const confettiPieces = useMemo(() => {
+    const colors = ['#a68be8', '#4a8fe7', '#ede4ff', '#f7efe2', '#dbeeff', '#7b5cd6', '#ffd54f']
+    return Array.from({ length: 36 }, (_, i) => ({
+      id: i,
+      left: `${(i * 29) % 100}%`,
+      color: colors[i % colors.length],
+      delay: `${((i * 0.09) % 1.2).toFixed(2)}s`,
+      rot: `${(i * 47) % 360}deg`,
+    }))
+  }, [])
 
-  const activeSelection = useMemo(() => {
-    return getLineCells(startCell, endCell)
-  }, [startCell, endCell])
-
-  const activeSet = useMemo(() => new Set(activeSelection), [activeSelection])
-
-  const commitSelection = useCallback(() => {
-    if (!startCell || !endCell) {
+  const resetBoard = useCallback(
+    (nextKey = difficultyKey) => {
+      const nextCfg = DIFFICULTIES[nextKey]
+      setDifficultyKey(nextKey)
+      setPuzzle(generateWordSearch(nextCfg))
+      setFoundWords([])
+      setFoundCells(new Set())
+      setScore(0)
       setIsDragging(false)
       setStartCell(null)
       setEndCell(null)
-      return
-    }
+      setTapAnchor(null)
+    },
+    [difficultyKey]
+  )
 
-    const cells = getLineCells(startCell, endCell)
-    if (cells.length >= 2) {
+  const activeSelection = useMemo(() => {
+    if (startCell && endCell) return getLineCells(startCell, endCell)
+    if (tapAnchor) return [`${tapAnchor.r}-${tapAnchor.c}`]
+    return []
+  }, [startCell, endCell, tapAnchor])
+
+  const activeSet = useMemo(() => new Set(activeSelection), [activeSelection])
+
+  const checkAndMarkWord = useCallback(
+    (from, to) => {
+      const cells = getLineCells(from, to)
+      if (cells.length < 2) return false
+
       const word = cells
         .map((key) => {
           const [r, c] = key.split('-').map(Number)
@@ -175,13 +203,42 @@ export default function SopaDeLetrasVioleta() {
           return next
         })
         setScore((s) => s + config.pointsPerWord)
+        return true
       }
+      return false
+    },
+    [puzzle, foundWords, config.pointsPerWord]
+  )
+
+  const commitSelection = useCallback(() => {
+    if (!startCell || !endCell) {
+      setIsDragging(false)
+      setStartCell(null)
+      setEndCell(null)
+      return
+    }
+
+    const isSingleCellTap = startCell.r === endCell.r && startCell.c === endCell.c
+
+    if (isSingleCellTap) {
+      // Modo 2 toques (ideal en celulares): primer toque fija inicio, segundo toque completa palabra
+      if (!tapAnchor) {
+        setTapAnchor(startCell)
+      } else if (tapAnchor.r === startCell.r && tapAnchor.c === startCell.c) {
+        setTapAnchor(null)
+      } else {
+        checkAndMarkWord(tapAnchor, startCell)
+        setTapAnchor(null)
+      }
+    } else {
+      checkAndMarkWord(startCell, endCell)
+      setTapAnchor(null)
     }
 
     setIsDragging(false)
     setStartCell(null)
     setEndCell(null)
-  }, [startCell, endCell, puzzle, foundWords, config.pointsPerWord])
+  }, [startCell, endCell, tapAnchor, checkAndMarkWord])
 
   useEffect(() => {
     const onPointerUp = () => {
@@ -191,9 +248,8 @@ export default function SopaDeLetrasVioleta() {
     return () => window.removeEventListener('pointerup', onPointerUp)
   }, [isDragging, commitSelection])
 
-  const handleTouchMove = (e) => {
-    if (!isDragging || !e.touches[0]) return
-    const el = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY)
+  const updateEndFromCoords = (clientX, clientY) => {
+    const el = document.elementFromPoint(clientX, clientY)
     if (el && el.dataset && el.dataset.row !== undefined && el.dataset.col !== undefined) {
       setEndCell({ r: Number(el.dataset.row), c: Number(el.dataset.col) })
     }
@@ -209,6 +265,23 @@ export default function SopaDeLetrasVioleta() {
 
   return (
     <div className="glass-card game-shell reveal">
+      {allFound && (
+        <div className="confetti-layer" aria-hidden="true">
+          {confettiPieces.map((p) => (
+            <div
+              key={p.id}
+              className="confetti-piece"
+              style={{
+                left: p.left,
+                backgroundColor: p.color,
+                animationDelay: p.delay,
+                transform: `rotate(${p.rot})`,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
       {/* Selector de dificultad y HUD */}
       <div className="sopa-top-bar">
         <div className="sopa-diff-group" role="group" aria-label="Nivel de dificultad">
@@ -251,7 +324,14 @@ export default function SopaDeLetrasVioleta() {
           <div
             className="sopa-grid"
             style={{ gridTemplateColumns: `repeat(${config.size}, minmax(0, 1fr))` }}
-            onTouchMove={handleTouchMove}
+            onPointerMove={(e) => {
+              if (isDragging) updateEndFromCoords(e.clientX, e.clientY)
+            }}
+            onTouchMove={(e) => {
+              if (isDragging && e.touches[0]) {
+                updateEndFromCoords(e.touches[0].clientX, e.touches[0].clientY)
+              }
+            }}
           >
             {puzzle.grid.map((row, r) =>
               row.map((letter, c) => {
@@ -271,9 +351,6 @@ export default function SopaDeLetrasVioleta() {
                       setStartCell({ r, c })
                       setEndCell({ r, c })
                     }}
-                    onPointerEnter={() => {
-                      if (isDragging) setEndCell({ r, c })
-                    }}
                     aria-label={`Fila ${r + 1} columna ${c + 1} letra ${letter}`}
                   >
                     {letter}
@@ -287,7 +364,7 @@ export default function SopaDeLetrasVioleta() {
           <div className="sopa-words-panel">
             <h4>Palabras por encontrar</h4>
             <p className="sopa-hint">
-              Arrastra el dedo o el mouse en línea recta (horizontal, vertical o diagonal según el nivel) para seleccionar cada palabra.
+              Arrastra sobre las letras (o toca la primera y luego la última letra) en línea recta para seleccionar cada palabra.
             </p>
             <ul className="sopa-word-list">
               {puzzle.placedWords.map((word) => {
@@ -352,4 +429,3 @@ export default function SopaDeLetrasVioleta() {
     </div>
   )
 }
-
