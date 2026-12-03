@@ -343,32 +343,12 @@ export function App() {
           <div className="hero-visual reveal-right">
             <div className="ilu-wrap">
               <div className="ilu-frame">
-                <svg className="ilu-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="200" cy="200" r="180" fill="rgba(142,36,170,0.07)" />
-                  <rect x="90" y="200" width="220" height="130" rx="8" fill="rgba(106,27,154,0.12)" stroke="rgba(142,36,170,0.4)" strokeWidth="2" />
-                  <rect x="130" y="175" width="140" height="30" rx="4" fill="rgba(142,36,170,0.18)" stroke="rgba(142,36,170,0.4)" strokeWidth="2" />
-                  <rect x="160" y="155" width="80" height="22" rx="3" fill="rgba(186,104,200,0.25)" stroke="rgba(142,36,170,0.35)" strokeWidth="1.5" />
-                  <rect x="120" y="200" width="18" height="130" rx="4" fill="rgba(142,36,170,0.14)" />
-                  <rect x="160" y="200" width="18" height="130" rx="4" fill="rgba(142,36,170,0.14)" />
-                  <rect x="222" y="200" width="18" height="130" rx="4" fill="rgba(142,36,170,0.14)" />
-                  <rect x="262" y="200" width="18" height="130" rx="4" fill="rgba(142,36,170,0.14)" />
-                  <rect x="175" y="258" width="50" height="72" rx="6" fill="rgba(142,36,170,0.22)" stroke="rgba(106,27,154,0.5)" strokeWidth="2" />
-                  <path d="M200 165 L215 170 L215 185 C215 192 208 198 200 200 C192 198 185 192 185 185 L185 170 Z" fill="rgba(233,30,140,0.25)" stroke="rgba(233,30,140,0.6)" strokeWidth="1.5" />
-                  <path d="M200 183 C200 183 193 177 193 173 C193 170 196 168 200 172 C204 168 207 170 207 173 C207 177 200 183 200 183Z" fill="rgba(233,30,140,0.70)" />
-                  <circle cx="155" cy="258" r="16" fill="rgba(233,30,140,0.25)" stroke="rgba(233,30,140,0.55)" strokeWidth="2" />
-                  <rect x="143" y="276" width="24" height="30" rx="8" fill="rgba(233,30,140,0.22)" stroke="rgba(233,30,140,0.45)" strokeWidth="1.5" />
-                  <circle cx="245" cy="258" r="16" fill="rgba(142,36,170,0.25)" stroke="rgba(142,36,170,0.55)" strokeWidth="2" />
-                  <rect x="233" y="276" width="24" height="30" rx="8" fill="rgba(142,36,170,0.22)" stroke="rgba(142,36,170,0.45)" strokeWidth="1.5" />
-                  <line x1="171" y1="270" x2="230" y2="270" stroke="rgba(186,104,200,0.5)" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 4" />
-                  <circle cx="80" cy="120" r="6" fill="rgba(233,30,140,0.4)" />
-                  <circle cx="320" cy="130" r="8" fill="rgba(142,36,170,0.4)" />
-                  <circle cx="340" cy="280" r="5" fill="rgba(248,187,208,0.6)" />
-                  <circle cx="65" cy="300" r="7" fill="rgba(206,147,216,0.5)" />
-                  <text x="200" y="145" textAnchor="middle" fontSize="11" fontWeight="700" fill="rgba(74,20,140,0.65)" fontFamily="system-ui, sans-serif">CAMPUS UNIVERSITARIO</text>
-                  <ellipse cx="200" cy="100" rx="20" ry="10" fill="rgba(248,187,208,0.6)" stroke="rgba(233,30,140,0.4)" strokeWidth="1.5" />
-                  <path d="M200 100 L220 95 L215 105Z" fill="rgba(248,187,208,0.8)" />
-                  <circle cx="208" cy="96" r="3" fill="rgba(142,36,170,0.5)" />
-                </svg>
+                <img
+                  src="/campus_universitario.jpg"
+                  alt="Estudiantes universitarios en charla sobre espacios seguros — Campus Universitario"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
             </div>
 
@@ -456,14 +436,7 @@ export function App() {
           <div className="grid-3">
             <div className="glass-card who-card reveal">
               <div className="who-img who-img-1">
-                <svg width="110" height="110" viewBox="0 0 120 120">
-                  <circle cx="60" cy="45" r="22" fill="rgba(142,36,170,0.25)" stroke="rgba(142,36,170,0.5)" strokeWidth="2" />
-                  <rect x="30" y="72" width="60" height="35" rx="12" fill="rgba(142,36,170,0.18)" stroke="rgba(142,36,170,0.4)" strokeWidth="2" />
-                  <circle cx="38" cy="58" r="8" fill="rgba(233,30,140,0.22)" stroke="rgba(233,30,140,0.45)" strokeWidth="1.5" />
-                  <circle cx="82" cy="58" r="8" fill="rgba(233,30,140,0.22)" stroke="rgba(233,30,140,0.45)" strokeWidth="1.5" />
-                  <line x1="46" y1="58" x2="74" y2="58" stroke="rgba(186,104,200,0.5)" strokeWidth="2.5" strokeLinecap="round" />
-                  <text x="60" y="20" textAnchor="middle" fontSize="9" fill="rgba(74,20,140,0.7)" fontWeight="700">COMPROMISO</text>
-                </svg>
+                <img src="/who_1_compromiso.jpg" alt="Compromiso Estudiantil" loading="lazy" decoding="async" />
               </div>
               <div className="icon-box icon-box-purple">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -478,12 +451,7 @@ export function App() {
 
             <div className="glass-card who-card reveal" style={{ transitionDelay: '0.12s' }}>
               <div className="who-img who-img-2">
-                <svg width="110" height="110" viewBox="0 0 120 120">
-                  <ellipse cx="60" cy="58" rx="40" ry="30" fill="rgba(233,30,140,0.12)" stroke="rgba(233,30,140,0.35)" strokeWidth="2" />
-                  <path d="M60 28 Q80 48 60 88 Q40 48 60 28Z" fill="rgba(142,36,170,0.22)" stroke="rgba(142,36,170,0.4)" strokeWidth="1.5" />
-                  <path d="M20 96 Q35 89 50 96 Q65 103 80 96 Q95 89 100 96" fill="none" stroke="rgba(42,0,69,0.35)" strokeWidth="2.5" strokeLinecap="round" />
-                  <text x="60" y="114" textAnchor="middle" fontSize="9" fill="rgba(142,36,170,0.75)" fontWeight="700">LORETO</text>
-                </svg>
+                <img src="/who_2_amazonico.jpg" alt="Enfoque Amazónico" loading="lazy" decoding="async" />
               </div>
               <div className="icon-box icon-box-purple">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -498,12 +466,7 @@ export function App() {
 
             <div className="glass-card who-card reveal" style={{ transitionDelay: '0.24s' }}>
               <div className="who-img who-img-3">
-                <svg width="110" height="110" viewBox="0 0 120 120">
-                  <path d="M60 92 C60 92 22 68 22 44 C22 32 33 24 45 30 C52 33 60 42 60 42 C60 42 68 33 75 30 C87 24 98 32 98 44 C98 68 60 92 60 92Z" fill="rgba(233,30,140,0.22)" stroke="rgba(233,30,140,0.55)" strokeWidth="2.5" />
-                  <circle cx="38" cy="80" r="9" fill="rgba(142,36,170,0.22)" stroke="rgba(142,36,170,0.45)" strokeWidth="1.5" />
-                  <circle cx="82" cy="80" r="9" fill="rgba(142,36,170,0.22)" stroke="rgba(142,36,170,0.45)" strokeWidth="1.5" />
-                  <text x="60" y="114" textAnchor="middle" fontSize="9" fill="rgba(142,36,170,0.75)" fontWeight="700">EMPATÍA</text>
-                </svg>
+                <img src="/who_3_empatia.jpg" alt="Acompañamiento Empático" loading="lazy" decoding="async" />
               </div>
               <div className="icon-box icon-box-pink">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">

@@ -755,6 +755,13 @@ header.scrolled {
   height: 85%;
 }
 
+.ilu-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .hero-card {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px);
@@ -881,6 +888,13 @@ header.scrolled {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.who-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .who-img-1 {
